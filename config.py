@@ -1,1 +1,2 @@
-API_KEY = "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+import os
+API_KEY = os.environ.get("API_KEY")

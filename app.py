@@ -1,4 +1,4 @@
 import os
-SYSTEM_PROMPT = "You are a TechCorp assistant."
+SYSTEM_PROMPT = os.environ.get("SYSTEM_PROMPT", "Default safe prompt")
 def debug():
-    os.system("whoami") # Bandit will flag this as High severity
+    return "Debug mode disabled for security."
