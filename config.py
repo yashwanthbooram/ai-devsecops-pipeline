@@ -1,1 +1,2 @@
-AWS_API_KEY = "AKIAIOSFODNN7EXAMPLE"
+import os
+AWS_API_KEY = os.environ.get("AWS_API_KEY")
