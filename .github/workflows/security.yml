@@ -1,0 +1,38 @@
+name: AI Security Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  security-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Tools
+        run: pip install bandit safety
+
+      - name: Gate 1 - Bandit SAST
+        if: always()
+        run: bandit -r .
+
+      - name: Gate 2 - Safety Dependency Scan
+        if: always()
+        run: safety check -r requirements.txt
+
+      - name: Gate 3 - Gitleaks Secret Detection
+        if: always()
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gate 4 - Custom Prompt Injection Scanner
+        if: always()
+        run: python inject_scanner.py
